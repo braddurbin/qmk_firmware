@@ -30,11 +30,19 @@ enum layers{
   WIN_BASE,
   GAMING,
   WIN_FN,
+  TSW,
+};
+
+enum tsw_keycodes {
+    TSW_W = SAFE_RANGE,
+    TSW_A,
+    TSW_S,
+    TSW_D,
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [MAC_BASE] = LAYOUT_109_ansi(
-        KC_ESC,   KC_F1,     KC_F2,     KC_F3,    KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,    KC_F11,    KC_F12,      KC_MUTE,  KC_SNAP,  KC_SIRI,  RGB_TOG,  TO(MAC_BASE),  TO(WIN_BASE),  TO(GAMING),  _______,
+        KC_ESC,   KC_F1,     KC_F2,     KC_F3,    KC_F4,    KC_F5,    KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10,    KC_F11,    KC_F12,      KC_MUTE,  KC_SNAP,  KC_SIRI,  RGB_TOG,  TO(MAC_BASE),  TO(WIN_BASE),  TO(GAMING),  TO(TSW),
         KC_GRV,   KC_1,      KC_2,      KC_3,     KC_4,     KC_5,     KC_6,     KC_7,     KC_8,     KC_9,     KC_0,      KC_MINS,   KC_EQL,      KC_BSPC,  KC_INS,   KC_HOME,  KC_PGUP,  KC_NUM,        KC_PSLS,       KC_PAST,     KC_PMNS,
         KC_TAB,   KC_Q,      KC_W,      KC_E,     KC_R,     KC_T,     KC_Y,     KC_U,     KC_I,     KC_O,     KC_P,      KC_LBRC,   KC_RBRC,     KC_BSLS,  KC_DEL,   KC_END,   KC_PGDN,  KC_P7,         KC_P8,         KC_P9,       KC_PPLS,
         KC_F19,   KC_A,      KC_S,      KC_D,     KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,   KC_QUOT,                KC_ENT,                                 KC_P4,         KC_P5,         KC_P6,
@@ -61,6 +69,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_CAPS,  KC_A,      KC_S,      KC_D,     KC_F,     KC_G,     KC_H,     KC_J,     KC_K,     KC_L,     KC_SCLN,   KC_QUOT,                KC_ENT,                                 KC_P4,         KC_P5,         KC_P6,
         KC_LSFT,             KC_Z,      KC_X,     KC_C,     KC_V,     KC_B,     KC_N,     KC_M,     KC_COMM,  KC_DOT,    KC_SLSH,                KC_RSFT,            KC_UP,              KC_P1,         KC_P2,         KC_P3,       KC_PENT,
         XXXXXXX,  KC_LALT,   KC_LCTL,                                 KC_SPC,                                 KC_RWIN,   KC_RALT,   MO(WIN_FN),  KC_RCTL,  KC_LEFT,  KC_DOWN,  KC_RGHT,  KC_P0,                        KC_PDOT            ),
+    [TSW] = LAYOUT_109_ansi(
+        _______,  _______,   _______,   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,   _______,     _______,  _______,  _______,  _______,  _______,       _______,       _______,     _______,
+        _______,  _______,   _______,   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,   _______,     _______,  _______,  _______,  _______,  _______,       _______,       _______,     _______,
+        _______,  _______,   TSW_W,     _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,   _______,     _______,  _______,  _______,  _______,  _______,       _______,       _______,     _______,
+        _______,  TSW_A,     TSW_S,     TSW_D,    _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,                _______,                                _______,       _______,       _______,
+        _______,             _______,   _______,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,                _______,            _______,            _______,       _______,       _______,     _______,
+        _______,  _______,   _______,                                 _______,                                _______,   _______,   _______,     _______,  _______,  _______,  _______,  _______,                      _______            ),
     [WIN_FN] = LAYOUT_109_ansi(
         _______,  KC_F14,    KC_F15,    _______,  _______,  RGB_VAD,  RGB_VAI,  KC_MPRV,  KC_MPLY,  KC_MNXT,  KC_MUTE,   KC_VOLD,   KC_VOLU,     _______,  _______,  _______,  _______,  _______,       _______,       _______,     _______,
         _______,  BT_HST1,   BT_HST2,   BT_HST3,  _______,  _______,  _______,  _______,  _______,  _______,  _______,   _______,   _______,     _______,  _______,  _______,  _______,  _______,       _______,       _______,     _______,
@@ -69,6 +84,85 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______,             _______,   _______,  _______,  _______,  BAT_LVL,  NK_TOGG,  _______,  _______,  _______,   _______,                _______,            KC_WH_U,            _______,       KC_MS_D,       _______,     _______,
         _______,  _______,   _______,                                 _______,                                _______,   _______,   _______,     _______,  KC_WH_L,  KC_WH_D,  KC_WH_R,  _______,                      _______            ),
 };
+
+// Adjust the pulse width and the interval between consecutive presses, in milliseconds.
+#define TSW_PRESS_MS 25
+#define TSW_REPEAT_MS 50
+
+_Static_assert(TSW_PRESS_MS > 0 && TSW_PRESS_MS < TSW_REPEAT_MS, "TSW pulses need a nonzero press and release time");
+
+typedef struct {
+    uint8_t keycode;
+    bool held;
+    bool registered;
+    bool fast;
+    uint16_t press_time;
+} tsw_key_t;
+
+static tsw_key_t tsw_keys[] = {
+    {.keycode = KC_W},
+    {.keycode = KC_A},
+    {.keycode = KC_S},
+    {.keycode = KC_D},
+};
+
+static void tsw_process_key(uint16_t keycode, bool pressed, bool shift_held) {
+    tsw_key_t *key = &tsw_keys[keycode - TSW_W];
+    key->held = pressed;
+    if (pressed) {
+        register_code(key->keycode);
+        key->registered = true;
+        key->fast = shift_held;
+        key->press_time = timer_read();
+    } else if (key->registered) {
+        unregister_code(key->keycode);
+        key->registered = false;
+    }
+}
+
+static void tsw_scan(void) {
+    bool shift_held = ((get_mods() | get_oneshot_mods()) & MOD_MASK_SHIFT) != 0;
+    for (uint8_t i = 0; i < ARRAY_SIZE(tsw_keys); i++) {
+        tsw_key_t *key = &tsw_keys[i];
+        if (!key->held) {
+            continue;
+        }
+        if (key->fast && !shift_held) {
+            key->press_time = timer_read();
+        }
+        key->fast = shift_held;
+        if (shift_held) {
+            if (!key->registered) {
+                register_code(key->keycode);
+                key->registered = true;
+                key->press_time = timer_read();
+            }
+        } else if (key->registered && timer_elapsed(key->press_time) >= TSW_PRESS_MS) {
+            unregister_code(key->keycode);
+            key->registered = false;
+        } else if (!key->registered && timer_elapsed(key->press_time) >= TSW_REPEAT_MS) {
+            register_code(key->keycode);
+            key->registered = true;
+            key->press_time = timer_read();
+        }
+    }
+}
+
+layer_state_t layer_state_set_user(layer_state_t state) {
+    if (state & ((layer_state_t)1 << TSW)) {
+        state |= (layer_state_t)1 << GAMING;
+    } else {
+        for (uint8_t i = 0; i < ARRAY_SIZE(tsw_keys); i++) {
+            if (tsw_keys[i].registered) {
+                unregister_code(tsw_keys[i].keycode);
+            }
+            tsw_keys[i].held = false;
+            tsw_keys[i].registered = false;
+            tsw_keys[i].fast = false;
+        }
+    }
+    return state;
+}
 
 static bool alt_tab_sent = false;
 static bool fn_key_pressed_alone = false;
@@ -149,6 +243,11 @@ static int8_t prg_macro_slot_for_keycode(uint16_t keycode) {
 }
 static uint16_t prg_macro_resolve_keycode(uint16_t keycode) {
     switch (keycode) {
+        case TSW_W:
+        case TSW_A:
+        case TSW_S:
+        case TSW_D:
+            return tsw_keys[keycode - TSW_W].keycode;
         case KC_LOPTN:
             return KC_LOPT;
         case KC_ROPTN:
@@ -234,6 +333,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             prg_macro_event_count_by_slot[prg_macro_recording_slot]++;
         }
         prg_macro_last_event_time = timer_read();
+    }
+
+    if (keycode >= TSW_W && keycode <= TSW_D) {
+        tsw_process_key(keycode, record->event.pressed, shift_held);
+        return false;
     }
 
     if (layer_state_is(WIN_BASE)) {
@@ -497,7 +601,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             default:
                 break;;
         }
-    } else if (layer_state_is(GAMING)) {
+    } else if (layer_state_is(GAMING) || layer_state_is(TSW)) {
         switch (keycode) {
             case KC_Q:
                 if (record->event.pressed) {
@@ -536,6 +640,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 void matrix_scan_user(void) {
+    tsw_scan();
     if (prg_macro_playing_slot >= 0) {
         uint8_t count = prg_macro_event_count_by_slot[prg_macro_playing_slot];
         if (prg_macro_play_index < count) {
@@ -599,6 +704,7 @@ const uint16_t PROGMEM encoder_map[][1][2] = {
     [MAC_FN]   = {ENCODER_CCW_CW(RGB_VAD, RGB_VAI) },
     [WIN_BASE] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
     [GAMING]   = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU) },
+    [TSW]      = {ENCODER_CCW_CW(KC_TRNS, KC_TRNS) },
     [WIN_FN]   = {ENCODER_CCW_CW(RGB_VAD, RGB_VAI) }
 };
 #endif // ENCODER_MAP_ENABLE
